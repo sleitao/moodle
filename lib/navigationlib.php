@@ -2833,7 +2833,7 @@ class global_navigation extends navigation_node {
         $coursenode->showinflatnavigation = $coursetype == self::COURSE_MY;
 
         $coursenode->hidden = (!$course->visible);
-        $coursenode->title(format_string($course->fullname, true, ['context' => $displaycontext, 'escape' => false]));
+        $coursenode->title(format_string(empty($CFG->navshowfullcoursenames) ? $fullname : $shortname, true, ['context' => $displaycontext, 'escape' => false]));
         if ($canexpandcourse) {
             // This course can be expanded by the user, make it a branch to make the system aware that its expandable by ajax.
             $coursenode->nodetype = self::NODETYPE_BRANCH;
