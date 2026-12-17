@@ -33,3 +33,15 @@ Feature: Content-Item support
     When I am on the "Test tool activity 1" "lti activity editing" page logged in as teacher1
     Then I should see "Select content"
     And the "Select content" "button" should be enabled
+
+  @javascript
+  Scenario: Teacher who cannot add course tools can select content from a preconfigured tool
+    Given the following "permission overrides" exist:
+      | capability            | permission | role           | contextlevel | reference |
+      | mod/lti:addcoursetool | Prohibit   | editingteacher | Course       | C1        |
+    And I log in as "teacher1"
+    And I am on "Course 1" course homepage with editing mode on
+    And I add a "Teaching Tool 1" to section "1" using the activity chooser
+    When I click on "Select content" "button"
+    And I switch to "contentitem-page-iframe" iframe
+    Then I should see "This represents a tool provider"
